@@ -1,0 +1,41 @@
+name: Backup Externo Criptografado Supabase (Free Tier)
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # Diario as 03:00 BRT (06:00 UTC) - Doc 06 §6.6
+  workflow_dispatch:
+
+jobs:
+  backup-criptografado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Instalar cliente PostgreSQL 17, GnuPG e Rclone
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client gnupg curl unzip
+          curl https://rclone.org/install.sh | sudo bash
+
+      - name: Extrair dump completo do banco e criptografar (AES-256)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          DATA_ARQ=$(date -u +"%Y-%m-%d_%H%M%SZ")
+          ARQUIVO_SQL="keyflow_backup_${DATA_ARQ}.sql.gz"
+          pg_dump "$SUPABASE_DB_URL" --no-owner --no-acl | gzip > "$ARQUIVO_SQL"
+          gpg --batch --yes --passphrase "$BACKUP_PASSPHRASE" \
+              --symmetric --cipher-algo AES256 \
+              -o "${ARQUIVO_SQL}.gpg" "$ARQUIVO_SQL"
+          shred -u "$ARQUIVO_SQL"
+          echo "ARQUIVO_CRIPTO=${ARQUIVO_SQL}.gpg" >> "$GITHUB_ENV"
+
+      - name: Enviar para Google Drive e aplicar retencao de 30 dias
+        env:
+          RCLONE_CONFIG_GDRIVE_BACKUP: ${{ secrets.RCLONE_CONFIG_GDRIVE }}
+        run: |
+          mkdir -p ~/.config/rclone
+          echo "$RCLONE_CONFIG_GDRIVE_BACKUP" > ~/.config/rclone/rclone.conf
+          rclone copy "$ARQUIVO_CRIPTO" gdrive:KeyFlow-Backups/
+          rclone delete gdrive:KeyFlow-Backups/ --min-age 30d
+          shred -u "$ARQUIVO_CRIPTO"

@@ -1,0 +1,45 @@
+# Dependências
+node_modules/
+.pnp
+.pnp.js
+
+# Build Next.js
+.next/
+out/
+build/
+dist/
+
+# Testes
+coverage/
+
+# Variáveis de ambiente e segredos (nunca versionar)
+.env
+.env.*
+!.env.example
+
+# TypeScript / IDE / SO
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+Thumbs.db
+*.pem
+npm-debug.log*
+
+# Supabase local temp
+supabase/.branches
+supabase/.temp
+
+# Documentação interna de desenvolvimento (não publicar no GitHub)
+Docs/
+Img/
+
+# Orientação interna do SDD (Docs/00 Adendo 01 - não publicar no GitHub)
+00-AGENTS.md
+AGENTS.md
+CLAUDE.md
+prompt-*.txt
+RELATORIO-CONSOLIDACAO-FINAL.md
+.agent/
+.agents/
+.claude/
+.gemini/
