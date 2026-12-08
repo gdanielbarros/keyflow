@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KeyFlow — Apresentação</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b1020;--c1:#6ee7ff;--c2:#a78bfa;--c3:#34d399;--tx:#e8ecf8;--mut:#98a2c3}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,sans-serif}
+body::before,body::after{content:"";position:fixed;width:60vmax;height:60vmax;border-radius:50%;filter:blur(110px);opacity:.25;z-index:0;animation:float 18s ease-in-out infinite alternate}
+body::before{background:var(--c2);top:-25vmax;left:-15vmax}
+body::after{background:var(--c1);bottom:-30vmax;right:-15vmax;animation-delay:-9s}
+@keyframes float{to{transform:translate(8vmax,6vmax) scale(1.2)}}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:6vh 9vw;opacity:0;visibility:hidden;transform:translateX(60px);transition:all .6s ease;z-index:1}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.prev{transform:translateX(-60px)}
+.slide>*{opacity:0;transform:translateY(24px)}
+.slide.active>*{animation:up .7s forwards}
+.slide.active>*:nth-child(1){animation-delay:.1s}.slide.active>*:nth-child(2){animation-delay:.25s}
+.slide.active>*:nth-child(3){animation-delay:.4s}.slide.active>*:nth-child(4){animation-delay:.55s}
+.slide.active>*:nth-child(5){animation-delay:.7s}
+@keyframes up{to{opacity:1;transform:none}}
+h1{font-size:clamp(2.6rem,7vw,5.5rem);line-height:1.05;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:grad 6s linear infinite}
+@keyframes grad{to{background-position:200%}}
+h2{font-size:clamp(1.8rem,4vw,3rem);margin-bottom:3vh;color:var(--c1)}
+.tag{color:var(--c3);letter-spacing:.3em;text-transform:uppercase;font-size:.9rem;margin-bottom:2vh}
+p,li{font-size:clamp(1rem,1.8vw,1.45rem);line-height:1.6;color:var(--tx)}
+.sub{color:var(--mut);font-size:clamp(1.1rem,2vw,1.6rem);margin-top:3vh}
+ul{list-style:none}
+li{padding:.6vh 0 .6vh 1.6em;position:relative}
+li::before{content:"▹";position:absolute;left:0;color:var(--c2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:22px;backdrop-filter:blur(8px);transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--c1)}
+.card h3{color:var(--c1);margin-bottom:8px;font-size:1.25rem}
+.card p{font-size:1rem;color:var(--mut)}
+.neo h3{color:var(--c2)}.carbon h3{color:var(--c3)}
+code{background:rgba(255,255,255,.1);padding:2px 8px;border-radius:6px;color:var(--c1);font-size:.9em}
+.flow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.step{background:linear-gradient(135deg,var(--c2),var(--c1));color:#0b1020;font-weight:700;padding:14px 20px;border-radius:12px}
+.arrow{color:var(--c1);font-size:1.6rem;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:translateX(6px)}}
+.big{font-size:clamp(3rem,8vw,6rem);font-weight:800;color:var(--c3)}
+#bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--c1),var(--c2));z-index:10;transition:width .4s}
+#nav{position:fixed;bottom:2vh;right:3vw;z-index:10;display:flex;gap:10px;align-items:center;color:var(--mut)}
+#nav button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:var(--tx);width:42px;height:42px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+#nav button:hover{background:var(--c2)}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<section class="slide">
+<div class="tag">Apresentação de Projeto</div>
+<h1>KeyFlow</h1>
+<p class="sub">Controle de retirada e devolução de chaves de laboratórios e periféricos institucionais</p>
+<p class="sub" style="font-size:1rem">Desenvolvido com agentes de IA: Gemini 4 Neo &amp; Gemini 4 Carbon</p>
+</section>
+
+<section class="slide">
+<div class="tag">Agenda</div>
+<h2>O que vamos ver</h2>
+<ul>
+<li>Como o projeto começou</li>
+<li>Estrutura de documentos como técnica</li>
+<li>Agentes de codificação: Gemini 4 Neo e Gemini 4 Carbon</li>
+<li>Processo, arquitetura, resultados e lições</li>
+</ul>
+</section>
+
+<section class="slide">
+<div class="tag">Início</div>
+<h2>O problema</h2>
+<p>Instituições controlam chaves de laboratórios e periféricos em planilhas e cadernos, sem rastreabilidade.</p>
+<ul>
+<li>Sem histórico confiável de quem retirou</li>
+<li>Devoluções esquecidas</li>
+<li>Dados sem isolamento entre instituições</li>
+</ul>
+</section>
+
+<section class="slide">
+<div class="tag">Início</div>
+<h2>Como iniciei o projeto</h2>
+<div class="flow">
+<div class="step">Ideia</div><span class="arrow">➜</span>
+<div class="step">Regras de negócio</div><span class="arrow">➜</span>
+<div class="step">Modelagem</div><span class="arrow">➜</span>
+<div class="step">Agentes</div><span class="arrow">➜</span>
+<div class="step">MVP</div>
+</div>
+<p class="sub">Antes de qualquer código, defini o <b>quê</b> e o <b>porquê</b> em documentos.</p>
+</section>
+
+<section class="slide">
+<div class="tag">Solução</div>
+<h2>O que é o KeyFlow</h2>
+<div class="grid">
+<div class="card"><h3>Multi-tenant</h3><p>Várias instituições isoladas na mesma plataforma.</p></div>
+<div class="card"><h3>Painel do operador</h3><p>Gestão de chaves, retiradas e devoluções.</p></div>
+<div class="card"><h3>Autoatendimento</h3><p>Página pública de retirada por instituição.</p></div>
+</div>
+</section>
+
+<section class="slide">
+<div class="tag">Atores</div>
+<h2>Quem usa o KeyFlow</h2>
+<div class="grid">
+<div class="card neo"><h3>👤 Recepcionista</h3><p>Opera o dia a dia: registra retiradas e devoluções de chaves e periféricos.</p></div>
+<div class="card carbon"><h3>🎓 Administrador gestor da faculdade</h3><p>Gerencia a sua instituição: laboratórios, chaves, usuários e relatórios.</p></div>
+<div class="card"><h3>🛡️ Administrador geral do sistema</h3><p>Gerencia a plataforma e todas as instituições (tenants).</p></div>
+</div>
+</section>
+
+<section class="slide">
+<div class="tag">Técnica</div>
+<h2>Técnica: documentação como fonte da verdade</h2>
+<p>Os agentes não inventam requisitos: eles leem a especificação antes de cada tarefa.</p>
+<ul>
+<li>Documentação obrigatória lida antes de qualquer tarefa</li>
+<li>Decisões aprovadas só mudam com autorização</li>
+<li>Resultado: código consistente entre agentes e sessões</li>
+</ul>
+</section>
+
+<section class="slide">
+<div class="tag">Técnica</div>
+<h2>Estrutura de documentos</h2>
+<div class="grid">
+<div class="card"><h3><code>00-AGENTS.md</code></h3><p>Instruções gerais, padrões e regras para os agentes.</p></div>
+<div class="card"><h3>00 · Processo Git</h3><p>Branches, worktrees, revisão.</p></div>
+<div class="card"><h3>01 · Regras de negócio</h3><p>O que o sistema deve fazer.</p></div>
+<div class="card"><h3>02 · Banco de dados</h3><p>Modelagem relacional e RLS.</p></div>
+<div class="card"><h3>03 · Máquina de estados</h3><p>Ciclo de vida das retiradas.</p></div>
+<div class="card"><h3>04 · API</h3><p>Contratos <code>/api/v1/*</code>.</p></div>
+<div class="card"><h3>05 · UI/UX</h3><p>Diretrizes de interface.</p></div>
+<div class="card"><h3>06 · Transversais</h3><p>LGPD e segurança.</p></div>
+</div>
+</section>
+
+<section class="slide">
+<div class="tag">Técnica</div>
+<h2>Fluxo de trabalho com os agentes</h2>
+<ul>
+<li>Uma branch por tarefa; nunca direto na <code>main</code></li>
+<li>Worktrees para desenvolvimento paralelo isolado</li>
+<li>Agentes simultâneos nunca compartilham área de escrita</li>
+<li>Revisão antes da integração</li>
+</ul>
+</section>
+
+<section class="slide">
+<div class="tag">Agentes</div>
+<h2>Agentes de codificação usados</h2>
+<div class="grid">
+<div class="card neo"><h3>Gemini 4 Neo</h3><p>Agente de codificação usado no desenvolvimento do KeyFlow.</p></div>
+<div class="card carbon"><h3>Gemini 4 Carbon</h3><p>Agente de codificação complementar, usado em paralelo e na revisão.</p></div>
+</div>
+</section>
+
+<section class="slide">
+<div class="tag">Agentes</div>
+<h2>Divisão de papéis</h2>
+<div class="grid">
+<div class="card neo"><h3>Gemini 4 Neo</h3><ul><li>Implementação de funcionalidades</li><li>Código e testes</li></ul></div>
+<div class="card carbon"><h3>Gemini 4 Carbon</h3><ul><li>Revisão e consolidação</li><li>Ajustes e validação</li></ul></div>
+</div>
+<p class="sub" style="font-size:1rem">* Ajuste esta divisão conforme o uso real de cada agente.</p>
+</section>
+
+<section class="slide">
+<div class="tag">Arquitetura</div>
+<h2>Stack tecnológica</h2>
+<div class="grid">
+<div class="card"><h3>Next.js 15</h3><p>App Router + TypeScript + Tailwind CSS</p></div>
+<div class="card"><h3>Supabase</h3><p>PostgreSQL 17, Auth e RLS</p></div>
+<div class="card"><h3>PL/pgSQL</h3><p>Funções transacionais e FKs compostas multi-tenant</p></div>
+<div class="card"><h3>Vitest</h3><p>Testes de regras de negócio</p></div>
+</div>
+</section>
+
+<section class="slide">
+<div class="tag">Qualidade</div>
+<h2>Segurança e qualidade</h2>
+<ul>
+<li>Row-Level Security nas tabelas expostas</li>
+<li>Isolamento multi-tenant no banco</li>
+<li>Governança LGPD documentada</li>
+<li>Testes automatizados e <code>typecheck</code></li>
+</ul>
+</section>
+
+<section class="slide">
+<div class="tag">Resultados</div>
+<h2>Resultados</h2>
+<div class="big">MVP</div>
+<p>Plataforma funcional com painel, autoatendimento, API versionada e documentação completa.</p>
+</section>
+
+<section class="slide">
+<div class="tag">Próximos passos</div>
+<h2>Antes da Entrega...</h2>
+<div class="grid">
+<div class="card"><h3>1 · Fontes e experiência</h3><p>Corrigir o tamanho das fontes e melhorar o design com modelos mais avançados, focando na experiência do usuário.</p></div>
+<div class="card"><h3>2 · Teste em caso real</h3><p>Após hospedar o projeto, viabilizar com o professor o teste do MVP na recepção.</p></div>
+<div class="card"><h3>3 · Design da plataforma</h3><p>Melhorar o design geral da plataforma.</p></div>
+</div>
+</section>
+
+<section class="slide">
+<div class="tag">Lições</div>
+<h2>Lições aprendidas</h2>
+<ul>
+<li>Documento bom gera código bom</li>
+<li>Regras claras evitam que agentes inventem requisitos</li>
+<li>Isolar agentes por branch evita conflitos</li>
+<li>Revisão humana continua indispensável</li>
+</ul>
+</section>
+
+<section class="slide">
+<div class="tag">Fim</div>
+<h1>Obrigado!</h1>
+<p class="sub">Perguntas?</p>
+<p class="sub" style="font-size:1rem">KeyFlow · Gemini 4 Neo &amp; Gemini 4 Carbon</p>
+</section>
+
+<div id="nav"><button id="p">◀</button><span id="n"></span><button id="x">▶</button><button id="f" title="Tela cheia">⛶</button></div>
+<script>
+const s=[...document.querySelectorAll('.slide')];let i=0;
+function go(k){i=Math.max(0,Math.min(s.length-1,k));
+s.forEach((e,j)=>{e.classList.toggle('active',j===i);e.classList.toggle('prev',j<i)});
+bar.style.width=((i+1)/s.length*100)+'%';n.textContent=(i+1)+' / '+s.length;location.hash=i+1}
+p.onclick=()=>go(i-1);x.onclick=()=>go(i+1);
+f.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(i+1);
+if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='f')f.onclick()});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
