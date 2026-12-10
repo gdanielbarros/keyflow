@@ -31,7 +31,16 @@ export default function LoginPage() {
         return;
       }
 
-      router.push('/dashboard');
+      const retornoParam =
+        typeof window !== 'undefined'
+          ? new URLSearchParams(window.location.search).get('retorno')
+          : null;
+      const destinoSeguro =
+        retornoParam && retornoParam.startsWith('/') && !retornoParam.startsWith('//')
+          ? retornoParam
+          : '/dashboard';
+
+      router.push(destinoSeguro);
       router.refresh();
     } catch {
       setErro('Não foi possível conectar ao servidor de autenticação.');
@@ -139,11 +148,25 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <div className="mt-4 text-center text-xs text-slate-500">
-          Vai retirar uma chave no balcão?{' '}
-          <Link href="/upe-caruaru/retirada" className="font-medium text-blue-600 hover:underline">
-            Abrir autoatendimento público
-          </Link>
+        <div className="mt-4 space-y-2 text-center text-xs text-slate-500">
+          <div>
+            Primeiro acesso?{' '}
+            <Link
+              href="/cadastrar-instituicao"
+              className="font-semibold text-blue-600 hover:underline"
+            >
+              Cadastre sua instituição (14 dias grátis)
+            </Link>
+          </div>
+          <div>
+            Vai retirar uma chave no balcão?{' '}
+            <Link
+              href="/upe-caruaru/retirada"
+              className="font-medium text-blue-600 hover:underline"
+            >
+              Abrir autoatendimento público
+            </Link>
+          </div>
         </div>
       </div>
     </div>

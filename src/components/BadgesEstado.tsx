@@ -86,6 +86,32 @@ const ESTILOS: Record<string, { label: string; classe: string }> = {
     label: 'Regularizada',
     classe: 'bg-emerald-50 text-emerald-800 border-emerald-200',
   },
+
+  // Instituicoes e Planos (Doc 05 §14.1)
+  em_teste: {
+    label: 'Em Teste (14 dias)',
+    classe: 'bg-amber-50 text-amber-800 border-amber-200',
+  },
+  ativa: {
+    label: 'Ativa',
+    classe: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+  },
+  suspensa: {
+    label: 'Suspensa',
+    classe: 'bg-red-50 text-red-800 border-red-200',
+  },
+  cancelada: {
+    label: 'Cancelada',
+    classe: 'bg-slate-100 text-slate-600 border-slate-200',
+  },
+  teste_gratis: {
+    label: 'Teste Grátis',
+    classe: 'bg-amber-50 text-amber-800 border-amber-200',
+  },
+  profissional: {
+    label: 'Plano Profissional',
+    classe: 'bg-blue-50 text-blue-800 border-blue-200',
+  },
 };
 
 export function BadgeEstado({ valor }: { valor: string }) {
