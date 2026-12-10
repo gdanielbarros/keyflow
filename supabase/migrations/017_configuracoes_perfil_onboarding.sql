@@ -112,10 +112,8 @@ FROM PUBLIC, anon, authenticated;
 -- 2. REFORCO DE RLS EM INSTITUICOES (BLOQUEIO DE ESCRITA QUANDO SUSPENSA - RN007)
 -- ============================================================================
 
-DROP POLICY IF EXISTS pol_instituicoes_update_admin ON public.instituicoes;
-
-CREATE POLICY pol_instituicoes_update_admin ON public.instituicoes
-  FOR UPDATE TO authenticated
+ALTER POLICY pol_instituicoes_update_admin ON public.instituicoes
+  TO authenticated
   USING (
     id = (SELECT private.current_tenant_id())
     AND (SELECT private.current_perfil_funcao()) = 'administrador'
@@ -171,11 +169,7 @@ BEGIN
 END;
 $$;
 
-DROP FUNCTION IF EXISTS public.rpc_criar_instituicao_onboarding(
-  text, text, text, text, text, text, text
-);
-
-CREATE OR REPLACE FUNCTION public.rpc_criar_instituicao_onboarding(
+CREATE OR REPLACE FUNCTION public.rpc_cadastrar_instituicao_onboarding(
   p_nome text,
   p_slug text,
   p_documento text,
@@ -320,6 +314,36 @@ BEGIN
 
   RETURN to_jsonb(v_inst);
 END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.rpc_criar_instituicao_onboarding(
+  p_nome text,
+  p_slug text,
+  p_documento text,
+  p_nome_operador text DEFAULT 'Administrador',
+  p_cidade text DEFAULT NULL,
+  p_uf text DEFAULT NULL,
+  p_timezone text DEFAULT 'America/Sao_Paulo'
+)
+RETURNS jsonb
+LANGUAGE sql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+  SELECT public.rpc_cadastrar_instituicao_onboarding(
+    p_nome,
+    p_slug,
+    p_documento,
+    p_nome_operador,
+    p_cidade,
+    p_uf,
+    p_timezone,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL
+  );
 $$;
 
 -- ============================================================================
@@ -578,9 +602,10 @@ $$;
 
 REVOKE EXECUTE ON FUNCTION
   public.rpc_publico_verificar_disponibilidade_instituicao(text, text),
-  public.rpc_criar_instituicao_onboarding(
+  public.rpc_cadastrar_instituicao_onboarding(
     text, text, text, text, text, text, text, text, text, text, text, text
   ),
+  public.rpc_criar_instituicao_onboarding(text, text, text, text, text, text, text),
   public.rpc_atualizar_instituicao(uuid, jsonb),
   public.rpc_ativar_plano_instituicao(uuid, text),
   public.rpc_atualizar_meu_perfil(text)
@@ -591,9 +616,10 @@ GRANT EXECUTE ON FUNCTION
 TO anon, authenticated;
 
 GRANT EXECUTE ON FUNCTION
-  public.rpc_criar_instituicao_onboarding(
+  public.rpc_cadastrar_instituicao_onboarding(
     text, text, text, text, text, text, text, text, text, text, text, text
   ),
+  public.rpc_criar_instituicao_onboarding(text, text, text, text, text, text, text),
   public.rpc_atualizar_instituicao(uuid, jsonb),
   public.rpc_ativar_plano_instituicao(uuid, text),
   public.rpc_atualizar_meu_perfil(text)

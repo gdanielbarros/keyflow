@@ -231,7 +231,7 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  let { data, error } = await supabase.rpc('rpc_criar_instituicao_onboarding', {
+  let { data, error } = await supabase.rpc('rpc_cadastrar_instituicao_onboarding', {
     p_nome: nome,
     p_slug: slug,
     p_documento: documento,
