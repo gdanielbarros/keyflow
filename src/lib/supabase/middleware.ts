@@ -7,6 +7,8 @@ const ROTAS_PROTEGIDAS_PREFIXOS = [
   '/pessoas',
   '/itens',
   '/auditoria',
+  '/configuracoes',
+  '/perfil',
 ];
 
 export async function atualizarSessaoSupabase(request: NextRequest) {
