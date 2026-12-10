@@ -9,10 +9,13 @@ import {
   KeyRound,
   LayoutDashboard,
   LogOut,
+  Settings,
   ShieldCheck,
+  UserCircle,
   Users,
 } from 'lucide-react';
 import { criarClienteSupabaseNavegador } from '@/lib/supabase/client';
+import { formatarDataHora } from '@/lib/cliente-api';
 import type { PerfilAutenticado } from '@/lib/dominio/tipos';
 
 export function PainelShell({ children }: { children: React.ReactNode }) {
@@ -27,6 +30,10 @@ export function PainelShell({ children }: { children: React.ReactNode }) {
       .then(async (res) => {
         if (res.status === 401) {
           router.push('/login');
+          return null;
+        }
+        if (res.status === 404) {
+          router.push('/cadastrar-instituicao');
           return null;
         }
         return res.ok ? res.json() : null;
@@ -60,9 +67,14 @@ export function PainelShell({ children }: { children: React.ReactNode }) {
     { href: '/pessoas', label: 'Pessoas', icon: Users, adminOnly: false },
     { href: '/itens', label: 'Inventário de Itens', icon: KeyRound, adminOnly: false },
     { href: '/auditoria', label: 'Auditoria', icon: ShieldCheck, adminOnly: true },
+    { href: '/configuracoes', label: 'Configurações', icon: Settings, adminOnly: true },
+    { href: '/perfil', label: 'Meu Perfil', icon: UserCircle, adminOnly: false },
   ].filter((item) => !item.adminOnly || perfil?.funcao === 'administrador');
 
   const slugInstituicao = perfil?.instituicao?.slug ?? 'upe-caruaru';
+  const emTeste =
+    perfil?.instituicao?.situacao_assinatura === 'em_teste' &&
+    perfil?.instituicao?.acesso_operacional;
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-slate-50">
@@ -116,10 +128,13 @@ export function PainelShell({ children }: { children: React.ReactNode }) {
           </Link>
 
           {perfil && (
-            <div className="px-3 py-2 rounded-md bg-slate-950/60 border border-slate-800">
+            <Link
+              href="/perfil"
+              className="block px-3 py-2 rounded-md bg-slate-950/60 border border-slate-800 hover:border-slate-700 transition-colors"
+            >
               <div className="text-xs font-medium text-white truncate">{perfil.nome}</div>
               <div className="text-[11px] text-slate-400 capitalize">{perfil.funcao}</div>
-            </div>
+            </Link>
           )}
 
           <button
@@ -135,8 +150,33 @@ export function PainelShell({ children }: { children: React.ReactNode }) {
 
       <main className="flex-1 min-w-0">
         {perfil && !perfil.instituicao?.acesso_operacional && (
-          <div className="bg-red-600 text-white px-6 py-2 text-xs font-medium">
+          <div
+            role="alert"
+            className="bg-red-600 text-white px-6 py-2 text-xs font-medium"
+          >
             Modo somente leitura: a instituição está com acesso operacional suspenso.
+          </div>
+        )}
+        {emTeste && perfil?.instituicao?.prazo_teste_expira_em && (
+          <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-6 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
+            <span>
+              Período de avaliação ativo até{' '}
+              <strong>
+                {formatarDataHora(
+                  perfil.instituicao.prazo_teste_expira_em,
+                  perfil.instituicao.timezone
+                )}
+              </strong>
+              .
+            </span>
+            {perfil.funcao === 'administrador' && pathname !== '/configuracoes' && (
+              <Link
+                href="/configuracoes"
+                className="font-semibold text-amber-950 underline hover:no-underline"
+              >
+                Ativar Plano Profissional
+              </Link>
+            )}
           </div>
         )}
         <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">{children}</div>

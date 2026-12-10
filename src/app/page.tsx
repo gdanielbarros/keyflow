@@ -1,4 +1,4 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 import { ArrowRight, KeyRound, QrCode } from 'lucide-react';
 
 export default function HomePage() {
@@ -17,6 +17,12 @@ export default function HomePage() {
               className="text-sm font-medium text-slate-700 hover:text-slate-900 px-3 py-2"
             >
               Totem de Autoatendimento
+            </Link>
+            <Link
+              href="/cadastrar-instituicao"
+              className="text-sm font-medium text-blue-700 hover:text-blue-900 px-3 py-2"
+            >
+              Cadastrar Instituição
             </Link>
             <Link
               href="/login"
